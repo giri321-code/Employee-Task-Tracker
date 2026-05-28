@@ -1,0 +1,421 @@
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+}
+
+
+body{
+
+    background:#f1f5f9;
+
+    font-family:'Poppins', sans-serif;
+}
+
+
+/* Navbar */
+
+.custom-navbar{
+
+    background:linear-gradient(
+        to right,
+        #0f172a,
+        #1e293b
+    );
+
+    height:70px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 30px;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+}
+
+.custom-navbar h3{
+
+    font-weight:600;
+
+    letter-spacing:1px;
+}
+
+
+/* Layout */
+
+.app-layout{
+
+    display:flex;
+}
+
+
+/* Sidebar */
+
+.sidebar-section{
+
+    width:260px;
+}
+
+
+.sidebar{
+
+    background:#0f172a;
+
+    min-height:100vh;
+
+    padding:30px 20px;
+
+    color:white;
+}
+
+
+.sidebar-title{
+
+    font-size:32px;
+
+    font-weight:600;
+
+    margin-bottom:40px;
+
+    text-align:center;
+}
+
+
+.sidebar-item{
+
+    background:transparent !important;
+
+    border:none !important;
+
+    margin-bottom:15px;
+}
+
+
+.sidebar-link{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    text-decoration:none;
+
+    color:#cbd5e1;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    transition:0.3s;
+}
+
+
+.sidebar-link:hover{
+
+    background:#2563eb;
+
+    color:white;
+
+    transform:translateX(5px);
+}
+
+
+/* Content */
+
+.content-section{
+
+    flex:1;
+
+    padding:35px;
+}
+
+
+/* Page Titles */
+
+h2{
+
+    font-weight:600;
+
+    margin-bottom:25px;
+
+    color:#0f172a;
+}
+
+
+/* Dashboard Cards */
+
+.dashboard-card{
+
+    padding:30px;
+
+    border-radius:18px;
+
+    color:white;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+
+    transition:0.3s;
+
+    overflow:hidden;
+
+    position:relative;
+}
+
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+}
+
+
+.dashboard-card h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    margin-top:10px;
+}
+
+
+.dashboard-card h5{
+
+    font-size:20px;
+
+    font-weight:500;
+}
+
+
+.blue-card{
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #3b82f6
+    );
+}
+
+
+.green-card{
+
+    background:linear-gradient(
+        135deg,
+        #059669,
+        #10b981
+    );
+}
+
+
+.yellow-card{
+
+    background:linear-gradient(
+        135deg,
+        #d97706,
+        #f59e0b
+    );
+}
+
+
+.red-card{
+
+    background:linear-gradient(
+        135deg,
+        #dc2626,
+        #ef4444
+    );
+}
+
+
+/* Forms */
+
+form{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+    margin-bottom:35px;
+}
+
+
+.form-control{
+
+    border-radius:10px;
+
+    padding:12px;
+
+    border:1px solid #cbd5e1;
+}
+
+
+.form-control:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:none;
+}
+
+
+/* Buttons */
+
+.btn-primary{
+
+    background:#2563eb;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:10px 20px;
+
+    font-weight:500;
+}
+
+
+.btn-success{
+
+    border-radius:10px;
+
+    padding:10px 20px;
+
+    font-weight:500;
+}
+
+
+.btn-danger{
+
+    border-radius:8px;
+}
+
+
+/* Tables */
+
+.table{
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+
+.table thead{
+
+    background:#0f172a;
+
+    color:white;
+}
+
+
+.table th{
+
+    padding:18px;
+
+    font-size:16px;
+}
+
+
+.table td{
+
+    padding:16px;
+
+    vertical-align:middle;
+}
+
+
+.table tbody tr:hover{
+
+    background:#f8fafc;
+}
+
+
+/* Badges */
+
+.badge{
+
+    padding:8px 14px;
+
+    font-size:14px;
+
+    border-radius:8px;
+}
+
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .app-layout{
+
+        flex-direction:column;
+    }
+
+    .sidebar-section{
+
+        width:100%;
+    }
+
+    .sidebar{
+
+        min-height:auto;
+    }
+
+    .content-section{
+
+        padding:20px;
+    }
+}
+/* Login Page */
+
+.login-container{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #1e3c72,
+        #2a5298
+    );
+}
+
+
+.login-form{
+
+    width:400px;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
