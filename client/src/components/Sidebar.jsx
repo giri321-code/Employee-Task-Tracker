@@ -27,7 +27,7 @@ function Sidebar() {
 
                 <li className="list-group-item sidebar-item">
 
-                    <Link to="/" className="sidebar-link">
+                    <Link to="/dashboard" className="sidebar-link">
 
                         <FaHome /> Dashboard
 

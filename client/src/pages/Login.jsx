@@ -68,28 +68,32 @@ function Login() {
 
     return (
 
-        <div className="login-container">
+    <div className="login-page">
 
-            <form
-                className="login-form"
-                onSubmit={handleSubmit}
-            >
+        <div className="login-card">
 
-                <div className="text-center mb-4">
+            <div className="text-center mb-4">
 
-                    <FaUserShield
-                        size={60}
-                        color="#2563eb"
-                    />
+                <FaUserShield
+                    size={70}
+                    color="#2563eb"
+                />
 
-                    <h2 className="mt-3">
+                <h1 className="mt-3">
 
-                        Admin Login
+                    Employee Task Tracker
 
-                    </h2>
+                </h1>
 
-                </div>
+                <p>
 
+                    Admin Login Portal
+
+                </p>
+
+            </div>
+
+            <form onSubmit={handleSubmit}>
 
                 <input
                     type="text"
@@ -99,7 +103,6 @@ function Login() {
                     onChange={handleChange}
                 />
 
-
                 <input
                     type="password"
                     name="password"
@@ -108,8 +111,8 @@ function Login() {
                     onChange={handleChange}
                 />
 
-
                 <button
+                    type="submit"
                     className="btn btn-primary w-100"
                 >
 
@@ -120,7 +123,9 @@ function Login() {
             </form>
 
         </div>
-    );
+
+    </div>
+);
 }
 
 export default Login;

@@ -1,3 +1,22 @@
+import {
+
+    Pie,
+    Bar
+
+} from 'react-chartjs-2';
+
+import {
+
+    Chart as ChartJS,
+
+    ArcElement,
+    CategoryScale,
+    LinearScale,
+    BarElement,
+    Tooltip,
+    Legend
+
+} from 'chart.js';
 import React, {
 
     useEffect,
@@ -16,7 +35,18 @@ import {
     FaCheckCircle
 
 } from 'react-icons/fa';
+import AdminLayout from '../layouts/AdminLayout';
+ChartJS.register(
 
+    ArcElement,
+
+    CategoryScale,
+    LinearScale,
+    BarElement,
+
+    Tooltip,
+    Legend
+);
 
 function Dashboard() {
 
@@ -67,114 +97,250 @@ function Dashboard() {
         task => task.status === 'Pending'
     ).length;
 
+    const pieData = {
 
-    return (
+    labels: [
 
-        <div className="dashboard-container">
+        'Completed',
 
-            <h2 className="dashboard-title">
+        'Pending',
 
-                <FaHome /> Dashboard
+        'In Progress'
+    ],
 
-            </h2>
+    datasets: [
 
-            <div className="row g-4">
+        {
 
-                <div className="col-md-3 col-sm-6">
+            data: [
 
-                    <div className="dashboard-card blue-card">
+                tasks.filter(
+                    t => t.status === 'Completed'
+                ).length,
 
-                        <div>
+                tasks.filter(
+                    t => t.status === 'Pending'
+                ).length,
 
-                            <h5>
+                tasks.filter(
+                    t => t.status === 'In Progress'
+                ).length
+            ],
 
-                                <FaUsers /> Employees
+            backgroundColor: [
 
-                            </h5>
+                '#10b981', // Green
 
-                            <h1>
-                                {employees.length}
-                            </h1>
+                '#f59e0b', // Orange
 
-                        </div>
+                '#3b82f6'  // Blue
 
-                    </div>
+            ],
 
-                </div>
+            borderWidth: 2
+        }
+    ]
+};
+const priorityData = {
+
+    labels: [
+
+        'High',
+
+        'Medium',
+
+        'Low'
+    ],
+
+    datasets: [
+
+        {
+
+            label: 'Tasks',
+
+            data: [
+
+                tasks.filter(
+                    t => t.priority === 'High'
+                ).length,
+
+                tasks.filter(
+                    t => t.priority === 'Medium'
+                ).length,
+
+                tasks.filter(
+                    t => t.priority === 'Low'
+                ).length
+            ],
+
+            backgroundColor: [
+
+                '#ef4444', // Red
+
+                '#f59e0b', // Orange
+
+                '#10b981'  // Green
+
+            ]
+        }
+    ]
+};
 
 
-                <div className="col-md-3 col-sm-6">
+   return (
 
-                    <div className="dashboard-card green-card">
+<AdminLayout>
 
-                        <div>
+<div className="dashboard-container">
 
-                            <h5>
+    <h2 className="dashboard-title">
 
-                                <FaTasks /> Tasks
+        <FaHome /> Dashboard
 
-                            </h5>
+    </h2>
 
-                            <h1>
-                                {tasks.length}
-                            </h1>
+    {/* Statistics Cards */}
 
-                        </div>
+    <div className="row g-4">
 
-                    </div>
+        <div className="col-md-3">
 
-                </div>
+            <div className="dashboard-card blue-card">
 
+                <h5>
 
-                <div className="col-md-3 col-sm-6">
+                    <FaUsers />
 
-                    <div className="dashboard-card yellow-card">
+                    {' '}Employees
 
-                        <div>
+                </h5>
 
-                            <h5>
+                <h1>
 
-                                <FaClock /> Pending
+                    {employees.length}
 
-                            </h5>
-
-                            <h1>
-                                {pendingTasks}
-                            </h1>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div className="col-md-3 col-sm-6">
-
-                    <div className="dashboard-card red-card">
-
-                        <div>
-
-                            <h5>
-
-                                <FaCheckCircle /> Completed
-
-                            </h5>
-
-                            <h1>
-                                {completedTasks}
-                            </h1>
-
-                        </div>
-
-                    </div>
-
-                </div>
+                </h1>
 
             </div>
 
         </div>
-    );
+
+
+        <div className="col-md-3">
+
+            <div className="dashboard-card green-card">
+
+                <h5>
+
+                    <FaTasks />
+
+                    {' '}Tasks
+
+                </h5>
+
+                <h1>
+
+                    {tasks.length}
+
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <div className="col-md-3">
+
+            <div className="dashboard-card yellow-card">
+
+                <h5>
+
+                    <FaClock />
+
+                    {' '}Pending
+
+                </h5>
+
+                <h1>
+
+                    {pendingTasks}
+
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <div className="col-md-3">
+
+            <div className="dashboard-card red-card">
+
+                <h5>
+
+                    <FaCheckCircle />
+
+                    {' '}Completed
+
+                </h5>
+
+                <h1>
+
+                    {completedTasks}
+
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {/* Charts Section */}
+
+    <div className="row mt-5">
+
+        <div className="col-md-6">
+
+            <div className="card p-4">
+
+                <h4>
+
+                    Task Status Overview
+
+                </h4>
+
+                <Pie data={pieData} />
+
+            </div>
+
+        </div>
+
+
+        <div className="col-md-6">
+
+            <div className="card p-4">
+
+                <h4>
+
+                    Task Priority Overview
+
+                </h4>
+
+                <Bar data={priorityData} />
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</AdminLayout>
+
+);
 }
 
 export default Dashboard;

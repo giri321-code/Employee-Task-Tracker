@@ -1,6 +1,10 @@
 {
   "dependencies": {
+    "admin-lte": "^4.0.0",
     "bcryptjs": "^3.0.3",
-    "jsonwebtoken": "^9.0.3"
+    "bootstrap": "^5.3.8",
+    "chartjs-plugin-datalabels": "^2.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "react-calendar": "^6.0.1"
   }
 }

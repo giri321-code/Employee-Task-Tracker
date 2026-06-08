@@ -4,10 +4,12 @@ from '../components/TaskForm';
 import TaskList
 from '../components/TaskList';
 
+import AdminLayout from '../layouts/AdminLayout';
 
 function Tasks() {
 
     return (
+        <AdminLayout>
 
         <div className="container mt-4">
 
@@ -20,6 +22,7 @@ function Tasks() {
             <TaskList />
 
         </div>
+        </AdminLayout>
     );
 }
 

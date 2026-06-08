@@ -25,76 +25,46 @@ function App() {
 
   return (
 
-    <BrowserRouter>
+  <BrowserRouter>
 
-      <Navbar />
+    <Routes>
 
-      <div className="app-layout">
-
-    <div className="sidebar-section">
-
-        <Sidebar />
-
-    </div>
-
-    <div className="content-section">
-
-        <Routes>
-
-    <Route
+      <Route
         path="/"
         element={<Login />}
-    />
+      />
 
-    <Route
-
-    path="/dashboard"
-
-    element={
-
-        <ProtectedRoute>
-
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        }
+      />
 
-        </ProtectedRoute>
-    }
-/>
-
-   <Route
-
-    path="/employees"
-
-    element={
-
-        <ProtectedRoute>
-
+      <Route
+        path="/employees"
+        element={
+          <ProtectedRoute>
             <Employees />
+          </ProtectedRoute>
+        }
+      />
 
-        </ProtectedRoute>
-    }
-/>
-
-    <Route
-
-    path="/tasks"
-
-    element={
-
-        <ProtectedRoute>
-
+      <Route
+        path="/tasks"
+        element={
+          <ProtectedRoute>
             <Tasks />
+          </ProtectedRoute>
+        }
+      />
 
-        </ProtectedRoute>
-    }
-/>
     </Routes>
 
-    </div>
-
-</div>
-
-    </BrowserRouter>
-  );
+  </BrowserRouter>
+);
 }
 
 export default App;

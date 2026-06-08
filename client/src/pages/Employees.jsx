@@ -4,10 +4,13 @@ from '../components/EmployeeForm';
 import EmployeeList
 from '../components/EmployeeList';
 
+import AdminLayout from '../layouts/AdminLayout';
+
 
 function Employees() {
 
     return (
+        <AdminLayout>
 
         <div className="container mt-4">
 
@@ -20,6 +23,7 @@ function Employees() {
             <EmployeeList />
 
         </div>
+        </AdminLayout>
     );
 }
 
